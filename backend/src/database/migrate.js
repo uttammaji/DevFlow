@@ -15,14 +15,7 @@ async function migrate() {
 
     try {
         await client.query("SELECT pg_advisory_lock(739201)");
-
-        await client.query(`
-      CREATE TABLE IF NOT EXISTS schema_migrations (
-        id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-        filename VARCHAR(255) NOT NULL UNIQUE,
-        executed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      )
-    `);
+        await ensureMigrationTable(client);
 
         const files = (await readdir(migrationsDirectory))
             .filter((file) => file.endsWith(".sql"))

@@ -1,8 +1,8 @@
 export class ApiError extends Error {
-    constructor(ststusCode, message, details = null) {
+    constructor(statusCode, message, details = null) {
         super(message);
 
-        this.ststusCode = ststusCode;
+        this.statusCode = statusCode;
         this.details = details;
         this.isOperational = true;
 

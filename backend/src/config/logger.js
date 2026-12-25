@@ -9,9 +9,18 @@ export const logger = pino({
         paths: [
             'password',
             'token',
+            'accessToken',
+            'refreshToken',
+            'password_hash',
+            'refresh_token_hash',
             'authorization',
             'cookie',
-            'DATABASE_URI',
+            'req.headers.authorization',
+            'req.headers.cookie',
+            'res.headers.set-cookie',
+            'req.body.password',
+            'req.body.refreshToken',
+            'DATABASE_URL',
         ],
 
         censor: "[REDACTED]"
